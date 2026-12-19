@@ -271,7 +271,7 @@
   <!-- 8. Care Insights & Resources Blog -->
   <url>
     <loc>https://www.loveleadal.com/blog</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -282,7 +282,21 @@
     </image:image>
   </url>
 
-  <!-- 8a. Blog Post: How To Find The Best Assisted Living Facility In Cottage Grove, MN -->
+  <!-- 8a. Blog Post: How to Choose Memory Care in Cottage Grove, MN -->
+  <url>
+    <loc>https://www.loveleadal.com/blog/memory-care-cottage-grove-mn-family-guide</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.loveleadal.com/photos/lovelead_upper_living.jpeg</image:loc>
+      <image:title>How to Choose Memory Care in Cottage Grove, MN: A Family Guide</image:title>
+      <image:caption>Bright, sunlit upper-level living area and open kitchen at LoveLead Assisted Living memory care home in Cottage Grove, MN</image:caption>
+      <image:geo_location>Cottage Grove, Minnesota</image:geo_location>
+    </image:image>
+  </url>
+
+  <!-- 8b. Blog Post: How To Find The Best Assisted Living Facility In Cottage Grove, MN -->
   <url>
     <loc>https://www.loveleadal.com/blog/how-to-find-the-best-assisted-living-facility-in-cottage-grove-mn</loc>
     <lastmod>2026-11-15</lastmod>

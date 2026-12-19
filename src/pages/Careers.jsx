@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import AnimateIn from '../components/AnimateIn';
 import SectionHeader from '../components/SectionHeader';
 import SEO from '../components/SEO';
@@ -6,7 +5,7 @@ import SEO from '../components/SEO';
 const BENEFITS = [
   {
     title: 'Meaningful Work',
-    desc: 'Make a real, lasting impact on residents\' lives every single day. Your care and compassion directly elevate the quality of life for seniors in our home.',
+    desc: "Make a real, lasting impact on residents' lives every single day. Your care and compassion directly elevate the quality of life for seniors in our home.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
@@ -49,6 +48,24 @@ const BENEFITS = [
   },
 ];
 
+const WORKPLACE_GALLERY = [
+  {
+    src: '/photos/lovelead_dining_area.jpeg',
+    alt: 'Warm family-style dining area at LoveLead Assisted Living in Cottage Grove, MN',
+    caption: 'Family-Style Dining Room',
+  },
+  {
+    src: '/photos/lovelead_sofa_area.jpeg',
+    alt: 'Inviting sofa lounge for resident fellowship and caregiver conversations at LoveLead',
+    caption: 'Warm Resident Lounge',
+  },
+  {
+    src: '/photos/lovelead_bedroom.jpeg',
+    alt: 'Clean, sunlit private bedroom suite maintained by our care team at LoveLead Assisted Living',
+    caption: 'Sunlit Private Suites',
+  },
+];
+
 const APPLICATION_FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdIpVZxslBzqTHRsxza4-ZaC-dnH8s7asKd5iH_IDuFtBayTg/viewform?usp=publish-editor';
 
@@ -81,9 +98,10 @@ const CAREERS_SCHEMA = {
       employmentType: 'FULL_TIME',
       hiringOrganization: {
         '@type': 'Organization',
-        name: 'LoveLead AL LLC',
+        '@id': 'https://www.loveleadal.com/#business',
+        name: 'LoveLead Assisted Living',
         sameAs: [
-          'https://www.loveleadal.com',
+          'https://www.loveleadal.com/',
           'https://www.facebook.com/profile.php?id=61595785694675',
           'https://www.instagram.com/loveleadal_official/',
         ],
@@ -115,8 +133,8 @@ export default function Careers() {
         schema={CAREERS_SCHEMA}
       />
 
-      {/* ===== HERO SECTION ===== */}
-      <section className="page-hero">
+      {/* ===== FULL-WIDTH HERO SECTION ===== */}
+      <section className="page-hero careers-hero">
         <img
           src="/photos/lovelead_frontyard.jpeg"
           alt="Exterior landscaped grounds and front entrance of LoveLead AL LLC residential home in Cottage Grove, MN"
@@ -130,21 +148,34 @@ export default function Careers() {
             <p className="page-hero-desc">
               Make a meaningful difference every single day. Join our compassionate caregiving team dedicated to person-centered support in a warm, dignified residential setting.
             </p>
+            <div className="careers-hero-stats">
+              <div className="careers-hero-stat">
+                <strong>2</strong>
+                <span>Open DSP Roles</span>
+              </div>
+              <div className="careers-hero-stat">
+                <strong>1:3</strong>
+                <span>Staff-to-Resident Ratio</span>
+              </div>
+              <div className="careers-hero-stat">
+                <strong>24/7</strong>
+                <span>Supportive Care Team</span>
+              </div>
+            </div>
           </AnimateIn>
         </div>
       </section>
 
-      {/* ===== FEATURED JOB LISTING CARD ===== */}
-      <section className="section section-cream">
+      {/* ===== FULL-WIDTH SPLIT JOB LISTING & WORKPLACE PHOTOS ===== */}
+      <section className="section section-cream careers-open-roles-section">
         <div className="container">
-          <div className="careers-job-card-wrapper">
-            <AnimateIn>
+          <div className="careers-split-layout">
+            {/* Left Column: Featured DSP Job Listing */}
+            <AnimateIn className="careers-split-main">
               <div className="card career-job-card">
-                {/* Decorative Accent Bar */}
                 <div className="modal-accent-bar" style={{ height: '5px' }} />
 
                 <div className="career-job-card-inner">
-                  {/* Company Header */}
                   <div className="career-job-header">
                     <span className="career-category-tag">
                       LoveLead AL LLC &bull; Direct Support Professional (DSP) Application
@@ -167,32 +198,26 @@ export default function Careers() {
                     We are currently recruiting two (2) qualified Direct Support Professionals (DSPs) for our assisted living facility.
                   </p>
 
-                  {/* Structured Position Meta Block */}
-                  <div className="career-meta-box">
-                    <div className="career-meta-item">
-                      <span className="career-meta-label">
-                        POSITION:
-                      </span>
+                  {/* Structured Position Meta Grid */}
+                  <div className="career-meta-grid">
+                    <div className="career-meta-tile">
+                      <span className="career-meta-label">POSITION</span>
                       <strong className="career-meta-value-title">
                         Direct Support Professional (DSP)
                       </strong>
                     </div>
 
-                    <div className="career-meta-item">
-                      <span className="career-meta-label">
-                        LOCATION:
-                      </span>
-                      <span className="career-meta-value">
-                        7357 Jensen Ave S, Cottage Grove, MN 55016, United States
+                    <div className="career-meta-tile">
+                      <span className="career-meta-label">OPENINGS</span>
+                      <span className="career-positions-pill">
+                        2 Open Positions
                       </span>
                     </div>
 
-                    <div className="career-meta-item">
-                      <span className="career-meta-label">
-                        OPEN POSITIONS:
-                      </span>
-                      <span className="career-positions-pill">
-                        2 Open Positions
+                    <div className="career-meta-tile career-meta-tile--full">
+                      <span className="career-meta-label">LOCATION</span>
+                      <span className="career-meta-value">
+                        7357 Jensen Ave S, Cottage Grove, MN 55016, United States
                       </span>
                     </div>
                   </div>
@@ -205,7 +230,7 @@ export default function Careers() {
                     <p className="career-responsibilities-summary">
                       DSPs provide compassionate, person-centered care and assistance to residents in a safe, supportive, and respectful environment.
                     </p>
-                    <ul className="career-responsibilities-list">
+                    <ul className="career-responsibilities-grid">
                       <li>Assisting residents with Activities of Daily Living (ADLs) such as dressing, bathing, and mobility</li>
                       <li>Medication reminders and administration support following approved care plans</li>
                       <li>Preparing nutritious, home-cooked meals following personalized dietary requirements</li>
@@ -229,11 +254,6 @@ export default function Careers() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-lg"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.55rem',
-                      }}
                     >
                       <span>Apply Now via Official Form</span>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -246,17 +266,91 @@ export default function Careers() {
                     <a
                       href="tel:+16122603900"
                       className="btn btn-outline-dark btn-lg"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                      }}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                       </svg>
                       <span>Questions? (612) 260-3900</span>
                     </a>
+                  </div>
+                </div>
+              </div>
+            </AnimateIn>
+
+            {/* Right Column: Visual Workplace Photo Collage */}
+            <AnimateIn delay={0.1} className="careers-split-media">
+              <div className="careers-photo-stack">
+                <figure className="careers-photo-featured">
+                  <img
+                    src="/photos/lovelead_living_area.jpeg"
+                    alt="Sunlit communal living room at LoveLead Assisted Living where caregivers and residents gather daily"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    Bright, welcoming living spaces designed for unhurried, personal care
+                  </figcaption>
+                </figure>
+
+                <div className="careers-photo-pair">
+                  <figure className="careers-photo-tile">
+                    <img
+                      src="/photos/lovelead_kitchen.jpeg"
+                      alt="Clean modern kitchen at LoveLead Assisted Living where home-cooked resident meals are prepared"
+                      loading="lazy"
+                    />
+                    <figcaption>Modern Home Kitchen</figcaption>
+                  </figure>
+                  <figure className="careers-photo-tile">
+                    <img
+                      src="/photos/lovelead_backyard.jpeg"
+                      alt="Peaceful landscaped backyard at LoveLead Assisted Living in Cottage Grove, MN"
+                      loading="lazy"
+                    />
+                    <figcaption>Peaceful Outdoor Grounds</figcaption>
+                  </figure>
+                </div>
+
+                <div className="careers-environment-note card card--surface">
+                  <h3>A Real Home, Not an Institution</h3>
+                  <p>
+                    At LoveLead, you care for residents in a peaceful Cottage Grove neighborhood home where you actually have the time to know every individual, build trust, and be supported by leadership.
+                  </p>
+                </div>
+
+                <div className="careers-qualities-card card card--surface">
+                  <h3>What We Look For in a DSP</h3>
+                  <ul className="careers-qualities-list">
+                    <li>Compassionate, patient, and respectful approach to senior care</li>
+                    <li>Reliable attendance and strong teamwork in a 1:3 care setting</li>
+                    <li>Commitment to resident dignity, safety, and daily comfort</li>
+                    <li>Clear communication with supervisory nurses and families</li>
+                  </ul>
+                </div>
+
+                <div className="careers-hiring-steps card card--surface">
+                  <h3>Simple 3-Step Hiring Process</h3>
+                  <div className="careers-steps-list">
+                    <div className="careers-step-item">
+                      <span className="careers-step-num">1</span>
+                      <div>
+                        <strong>Submit Application</strong>
+                        <span>Complete our official online DSP form</span>
+                      </div>
+                    </div>
+                    <div className="careers-step-item">
+                      <span className="careers-step-num">2</span>
+                      <div>
+                        <strong>Team Interview</strong>
+                        <span>Meet our care leadership in Cottage Grove</span>
+                      </div>
+                    </div>
+                    <div className="careers-step-item">
+                      <span className="careers-step-num">3</span>
+                      <div>
+                        <strong>Paid Orientation</strong>
+                        <span>Hands-on training before your first shift</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -274,17 +368,17 @@ export default function Careers() {
             subtitle="We believe exceptional care starts with caregivers who feel valued, supported, and respected every day."
           />
 
-          <div className="grid-2" style={{ marginTop: '2.5rem' }}>
+          <div className="careers-benefits-grid">
             {BENEFITS.map((benefit, idx) => (
               <AnimateIn key={benefit.title} delay={idx * 0.08}>
                 <div className="card career-benefit-card card-hover">
                   <div className="career-benefit-icon" aria-hidden="true">
                     {benefit.icon}
                   </div>
-                  <h3 className="card-title" style={{ fontSize: '1.25rem', marginBottom: '0.6rem' }}>
+                  <h3 className="card-title">
                     {benefit.title}
                   </h3>
-                  <p className="card-text" style={{ fontSize: '0.94rem', lineHeight: '1.65' }}>
+                  <p className="card-text">
                     {benefit.desc}
                   </p>
                 </div>
@@ -294,49 +388,78 @@ export default function Careers() {
         </div>
       </section>
 
-      {/* ===== BOTTOM CTA STRIP ===== */}
-      <section className="section section-cream" style={{ textAlign: 'center' }}>
+      {/* ===== FULL-WIDTH WORKPLACE GALLERY ===== */}
+      <section className="section section-cream careers-gallery-section">
+        <div className="container">
+          <SectionHeader
+            label="Inside Our Home"
+            title="Where You Will Work Every Day"
+            subtitle="Explore the comfortable, sunlit residential setting our team cares for in Cottage Grove, Minnesota."
+          />
+
+          <div className="careers-gallery-grid">
+            {WORKPLACE_GALLERY.map((photo, idx) => (
+              <AnimateIn key={photo.src} delay={idx * 0.08}>
+                <figure className="careers-gallery-card">
+                  <div className="careers-gallery-img-wrap">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              </AnimateIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== FULL-WIDTH SPLIT BOTTOM CTA ===== */}
+      <section className="section section-warm careers-bottom-cta-section">
         <div className="container">
           <AnimateIn>
-            <div className="careers-cta-wrapper">
-              <span className="section-tag">Take the Next Step</span>
-              <h2 className="section-title" style={{ marginBottom: '1rem' }}>
-                Ready to Make a Meaningful Difference?
-              </h2>
-              <p
-                className="section-subtitle"
-                style={{ marginBottom: '2rem', maxWidth: '100%' }}
-              >
-                Join our supportive Cottage Grove assisted living community. Apply online through our official Google Form or contact our recruitment team directly.
-              </p>
-              <div
-                className="btn-group"
-                style={{ justifyContent: 'center' }}
-              >
-                <a
-                  href={APPLICATION_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-lg"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                >
-                  <span>Apply Now</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-                <a
-                  href="tel:+16122603900"
-                  className="btn btn-outline-dark btn-lg"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                  <span>Call (612) 260-3900</span>
-                </a>
+            <div className="careers-bottom-cta-card card card--surface">
+              <div className="careers-bottom-cta-media">
+                <img
+                  src="/photos/lovelead_frontyard2.jpeg"
+                  alt="Front entrance of LoveLead Assisted Living residential home in Cottage Grove, Minnesota"
+                  loading="lazy"
+                />
+              </div>
+              <div className="careers-bottom-cta-content">
+                <span className="section-tag">Take the Next Step</span>
+                <h2 className="section-title">
+                  Ready to Make a Meaningful Difference?
+                </h2>
+                <p className="section-subtitle">
+                  Join our supportive Cottage Grove assisted living community. Apply online through our official Google Form or contact our recruitment team directly.
+                </p>
+                <div className="btn-group careers-bottom-cta-actions">
+                  <a
+                    href={APPLICATION_FORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-lg"
+                  >
+                    <span>Apply Now</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                  <a
+                    href="tel:+16122603900"
+                    className="btn btn-outline-dark btn-lg"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>Call (612) 260-3900</span>
+                  </a>
+                </div>
               </div>
             </div>
           </AnimateIn>

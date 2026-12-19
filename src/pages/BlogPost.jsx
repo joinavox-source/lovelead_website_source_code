@@ -2,7 +2,71 @@ import { useState, useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AnimateIn from '../components/AnimateIn';
-import { getBlogPostBySlug, getRelatedPosts, getAllBlogPosts } from '../data/blogData';
+import {
+  getBlogPostBySlug,
+  getRelatedPosts,
+  getAllBlogPosts,
+  getLatestBlogPosts,
+  getPopularBlogPosts,
+} from '../data/blogData';
+
+function renderRichText(text) {
+  if (!text || typeof text !== 'string') return text;
+  const linkRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/g;
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = linkRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const url = match[2];
+    const isInternalAbsolute = url.startsWith('https://www.loveleadal.com');
+    const isInternalRelative = url.startsWith('/');
+
+    if (isInternalAbsolute || isInternalRelative) {
+      const toPath = isInternalAbsolute
+        ? url.replace('https://www.loveleadal.com', '') || '/'
+        : url;
+      parts.push(
+        <Link key={`${url}-${match.index}`} to={toPath} className="blog-inline-link">
+          {label}
+        </Link>
+      );
+    } else {
+      parts.push(
+        <a
+          key={`${url}-${match.index}`}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="blog-inline-link"
+        >
+          {label}
+        </a>
+      );
+    }
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts.length > 0 ? parts : text;
+}
+
+function stripMarkdownLinks(text) {
+  if (!text || typeof text !== 'string') return text;
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+}
+
+function toIsoDateOnly(value) {
+  if (!value) return '';
+  return value.length >= 10 ? value.slice(0, 10) : value;
+}
 
 function formatDate(isoString) {
   try {
@@ -20,10 +84,19 @@ function formatDate(isoString) {
 export default function BlogPost() {
   const { slug } = useParams();
   const [copiedLink, setCopiedLink] = useState(false);
+  const [sidebarTab, setSidebarTab] = useState('latest'); // 'latest' | 'popular'
 
   const post = useMemo(() => getBlogPostBySlug(slug), [slug]);
   const relatedPosts = useMemo(() => getRelatedPosts(slug, 3), [slug]);
   const allPosts = useMemo(() => getAllBlogPosts(), []);
+  const latestSidebarPosts = useMemo(() => getLatestBlogPosts(), []);
+  const popularSidebarPosts = useMemo(() => getPopularBlogPosts(), []);
+
+  const sidebarPosts = useMemo(() => {
+    const source = sidebarTab === 'latest' ? latestSidebarPosts : popularSidebarPosts;
+    const otherPosts = source.filter((p) => p.slug !== slug);
+    return otherPosts.length > 0 ? otherPosts : source;
+  }, [sidebarTab, latestSidebarPosts, popularSidebarPosts, slug]);
 
   // Determine previous and next articles
   const { prevPost, nextPost } = useMemo(() => {
@@ -48,7 +121,14 @@ export default function BlogPost() {
     }
   };
 
-  // Structured Schema.org data for BlogPosting & BreadcrumbList
+  const publishedDateSchema = post.datePublishedSchema || toIsoDateOnly(post.publishedAt);
+  const modifiedDateSchema =
+    post.dateModifiedSchema || toIsoDateOnly(post.modifiedAt || post.publishedAt);
+  const postDescription = post.metaDescription || post.excerpt;
+  const postUrl = `https://www.loveleadal.com/blog/${post.slug}`;
+  const postImageUrl = `https://www.loveleadal.com${post.image}`;
+
+  // Structured Schema.org data for BlogPosting, BreadcrumbList & FAQPage
   const schemaData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -71,29 +151,37 @@ export default function BlogPost() {
             '@type': 'ListItem',
             position: 3,
             name: post.title,
-            item: `https://www.loveleadal.com/blog/${post.slug}`,
+            item: postUrl,
           },
         ],
       },
       {
         '@type': 'BlogPosting',
+        '@id': `${postUrl}#article`,
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': `https://www.loveleadal.com/blog/${post.slug}`,
+          '@id': postUrl,
         },
+        url: postUrl,
         headline: post.title,
-        description: post.excerpt,
-        image: `https://www.loveleadal.com${post.image}`,
-        datePublished: post.publishedAt,
-        dateModified: post.modifiedAt || post.publishedAt,
+        description: postDescription,
+        image: {
+          '@type': 'ImageObject',
+          url: postImageUrl,
+          caption: post.imageAlt,
+        },
+        inLanguage: 'en-US',
+        datePublished: publishedDateSchema,
+        dateModified: modifiedDateSchema,
         author: {
           '@type': 'Organization',
-          name: post.author.name,
-          url: 'https://www.loveleadal.com',
+          name: 'LoveLead Assisted Living',
+          url: 'https://www.loveleadal.com/',
         },
         publisher: {
           '@type': 'Organization',
-          name: 'LoveLead AL LLC',
+          '@id': 'https://www.loveleadal.com/#business',
+          name: 'LoveLead Assisted Living',
           logo: {
             '@type': 'ImageObject',
             url: 'https://www.loveleadal.com/logo.png',
@@ -115,7 +203,7 @@ export default function BlogPost() {
         name: faq.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: faq.answer.join(' '),
+          text: faq.answer.map(stripMarkdownLinks).join(' '),
         },
       })),
     });
@@ -124,20 +212,25 @@ export default function BlogPost() {
   return (
     <main id="main-content" className="blog-post-page">
       <SEO
-        title={post.title}
-        description={post.excerpt}
+        title={post.seoTitle || post.title}
+        description={postDescription}
         keywords={post.tags.join(', ')}
         path={`/blog/${post.slug}`}
-        image={`https://www.loveleadal.com${post.image}`}
+        image={postImageUrl}
+        imageAlt={post.imageAlt}
+        ogType="article"
+        articlePublishedTime={publishedDateSchema}
+        articleModifiedTime={modifiedDateSchema}
         schema={schemaData}
       />
 
-      {/* ===== ARTICLE HEADER / BREADCRUMBS ===== */}
-      <article className="blog-post-article">
-        <header className="blog-post-hero-header">
-          <div className="container-text">
-            {/* Top Navigation Row: Back Button & Breadcrumbs */}
-            <div className="blog-post-top-nav">
+      {/* ===== ARTICLE HEADER / BREADCRUMBS & TWO-COLUMN LAYOUT ===== */}
+      <div className="container blog-post-layout-container">
+        <div className="blog-post-layout">
+          <article className="blog-post-article blog-post-main-col">
+            <header className="blog-post-hero-header">
+              {/* Top Navigation Row: Back Button & Breadcrumbs */}
+              <div className="blog-post-top-nav">
               <Link to="/blog" className="blog-back-btn" aria-label="Back to Blog">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <line x1="19" y1="12" x2="5" y2="12" />
@@ -211,35 +304,49 @@ export default function BlogPost() {
                 </div>
               </div>
             </div>
-          </div>
         </header>
 
-        {/* ===== FEATURED IMAGE FIGURE ===== */}
-        <div className="container-text">
+        {/* ===== FEATURED IMAGE FIGURE (Before Intro) ===== */}
+        {!post.imageAfterIntro && (
           <figure className="blog-post-figure">
             <img
               src={post.image}
               alt={post.imageAlt}
-              loading="lazy"
+              loading="eager"
               className="blog-post-hero-image"
             />
             <figcaption className="blog-post-figcaption">
               {post.imageAlt}
             </figcaption>
           </figure>
-        </div>
+        )}
 
         {/* ===== POST BODY CONTENT ===== */}
-        <div className="container-text blog-post-body-container">
+        <div className="blog-post-body-container">
           {/* Article Opening / Introduction */}
           {post.introParagraphs && post.introParagraphs.length > 0 && (
             <div className="blog-intro-section">
               {post.introParagraphs.map((para, pIdx) => (
                 <p key={pIdx} className={pIdx === 0 ? 'blog-intro-lead' : 'blog-intro-paragraph'}>
-                  {para}
+                  {renderRichText(para)}
                 </p>
               ))}
             </div>
+          )}
+
+          {/* ===== FEATURED IMAGE FIGURE (Below Intro, Above First H2) ===== */}
+          {post.imageAfterIntro && (
+            <figure className="blog-post-figure blog-post-figure--after-intro">
+              <img
+                src={post.image}
+                alt={post.imageAlt}
+                loading="eager"
+                className="blog-post-hero-image"
+              />
+              <figcaption className="blog-post-figcaption">
+                {post.imageAlt}
+              </figcaption>
+            </figure>
           )}
 
           {/* Key Takeaways Card */}
@@ -280,7 +387,7 @@ export default function BlogPost() {
                 )}
 
                 {sec.paragraphs && sec.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx}>{p}</p>
+                  <p key={pIdx}>{renderRichText(p)}</p>
                 ))}
 
                 {sec.bulletList && sec.bulletList.length > 0 && (
@@ -321,7 +428,7 @@ export default function BlogPost() {
                     <h3>{sub.heading}</h3>
 
                     {sub.paragraphs && sub.paragraphs.map((sp, spIdx) => (
-                      <p key={spIdx}>{sp}</p>
+                      <p key={spIdx}>{renderRichText(sp)}</p>
                     ))}
 
                     {sub.bulletList && sub.bulletList.length > 0 && (
@@ -333,13 +440,13 @@ export default function BlogPost() {
                     )}
 
                     {sub.postParagraphs && sub.postParagraphs.map((spp, sppIdx) => (
-                      <p key={sppIdx}>{spp}</p>
+                      <p key={sppIdx}>{renderRichText(spp)}</p>
                     ))}
                   </div>
                 ))}
 
                 {sec.postParagraphs && sec.postParagraphs.map((p, ppIdx) => (
-                  <p key={ppIdx}>{p}</p>
+                  <p key={ppIdx}>{renderRichText(p)}</p>
                 ))}
 
                 {/* Frequently Asked Questions */}
@@ -350,7 +457,7 @@ export default function BlogPost() {
                         <h3 className="blog-faq-question">{faq.question}</h3>
                         <div className="blog-faq-answer">
                           {faq.answer.map((ans, aIdx) => (
-                            <p key={aIdx}>{ans}</p>
+                            <p key={aIdx}>{renderRichText(ans)}</p>
                           ))}
                         </div>
                       </div>
@@ -477,6 +584,80 @@ export default function BlogPost() {
           </nav>
         </div>
       </article>
+
+      {/* ===== RIGHT SIDEBAR: EXPLORE OTHER BLOGS ===== */}
+      <aside className="blog-post-sidebar" aria-label="Explore more blog articles">
+        <div className="blog-sidebar-sticky">
+          <div className="blog-sidebar-card card card--surface">
+            <div className="blog-sidebar-header">
+              <span className="section-tag">Keep Reading</span>
+              <h2 className="blog-sidebar-title">Explore Other Blogs</h2>
+            </div>
+
+            <div className="blog-sidebar-tabs" role="tablist" aria-label="Filter sidebar articles">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={sidebarTab === 'latest'}
+                onClick={() => setSidebarTab('latest')}
+                className={`blog-sidebar-tab ${
+                  sidebarTab === 'latest' ? 'blog-sidebar-tab--active' : ''
+                }`}
+              >
+                Latest
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={sidebarTab === 'popular'}
+                onClick={() => setSidebarTab('popular')}
+                className={`blog-sidebar-tab ${
+                  sidebarTab === 'popular' ? 'blog-sidebar-tab--active' : ''
+                }`}
+              >
+                Most Popular
+              </button>
+            </div>
+
+            <div className="blog-sidebar-list">
+              {sidebarPosts.map((sPost) => (
+                <Link
+                  key={`sidebar-${sidebarTab}-${sPost.slug}`}
+                  to={`/blog/${sPost.slug}`}
+                  className={`blog-sidebar-item ${
+                    sPost.slug === slug ? 'blog-sidebar-item--current' : ''
+                  }`}
+                >
+                  <div className="blog-sidebar-thumb-wrap">
+                    <img
+                      src={sPost.image}
+                      alt={sPost.imageAlt}
+                      loading="lazy"
+                      className="blog-sidebar-thumb"
+                    />
+                  </div>
+                  <div className="blog-sidebar-item-body">
+                    <span className="blog-sidebar-item-category">{sPost.category}</span>
+                    <h3 className="blog-sidebar-item-title">{sPost.title}</h3>
+                    <div className="blog-sidebar-item-meta">
+                      <time dateTime={sPost.publishedAt}>{formatDate(sPost.publishedAt)}</time>
+                      <span aria-hidden="true">&bull;</span>
+                      <span>{sPost.readTime}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <Link to="/blog" className="blog-sidebar-all-link btn btn-outline-dark btn-sm">
+              <span>View All Articles</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
 
       {/* ===== RELATED POSTS SECTION ===== */}
       {relatedPosts.length > 0 && (

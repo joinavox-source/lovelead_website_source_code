@@ -32,6 +32,10 @@ export default function SEO({
   keywords,
   path = '',
   image = DEFAULT_IMAGE,
+  imageAlt = '',
+  ogType = 'website',
+  articlePublishedTime = '',
+  articleModifiedTime = '',
   schema = null,
 }) {
   useEffect(() => {
@@ -55,13 +59,26 @@ export default function SEO({
     }
 
     // 4. Open Graph Social Sharing
+    updateMetaTag('property', 'og:type', ogType);
     updateMetaTag('property', 'og:title', formattedTitle);
     if (description) {
       updateMetaTag('property', 'og:description', description);
     }
     updateMetaTag('property', 'og:url', canonicalUrl);
     updateMetaTag('property', 'og:image', image);
+    if (imageAlt) {
+      updateMetaTag('property', 'og:image:alt', imageAlt);
+    }
     updateMetaTag('property', 'og:site_name', SITE_NAME);
+
+    if (ogType === 'article') {
+      if (articlePublishedTime) {
+        updateMetaTag('property', 'article:published_time', articlePublishedTime);
+      }
+      if (articleModifiedTime) {
+        updateMetaTag('property', 'article:modified_time', articleModifiedTime);
+      }
+    }
 
     // 5. Twitter Card Social Sharing
     updateMetaTag('name', 'twitter:title', formattedTitle);
@@ -76,7 +93,7 @@ export default function SEO({
       scriptTag = document.createElement('script');
       scriptTag.type = 'application/ld+json';
       scriptTag.className = 'page-structured-data';
-      scriptTag.innerHTML = JSON.stringify(schema);
+      scriptTag.textContent = JSON.stringify(schema);
       document.head.appendChild(scriptTag);
     }
 
@@ -85,7 +102,18 @@ export default function SEO({
         scriptTag.parentNode.removeChild(scriptTag);
       }
     };
-  }, [title, description, keywords, path, image, schema]);
+  }, [
+    title,
+    description,
+    keywords,
+    path,
+    image,
+    imageAlt,
+    ogType,
+    articlePublishedTime,
+    articleModifiedTime,
+    schema,
+  ]);
 
   return null;
 }

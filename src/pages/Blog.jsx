@@ -67,6 +67,39 @@ export default function Blog() {
   const latestPosts = useMemo(() => getLatestBlogPosts(), []);
   const popularPosts = useMemo(() => getPopularBlogPosts(), []);
 
+  const blogSchema = useMemo(
+    () => ({
+      ...BLOG_SCHEMA,
+      '@graph': [
+        BLOG_SCHEMA['@graph'][0],
+        {
+          ...BLOG_SCHEMA['@graph'][1],
+          '@id': 'https://www.loveleadal.com/blog#blog',
+          inLanguage: 'en-US',
+          publisher: {
+            '@type': 'Organization',
+            '@id': 'https://www.loveleadal.com/#business',
+            name: 'LoveLead Assisted Living',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://www.loveleadal.com/logo.png',
+            },
+          },
+          blogPost: allPosts.map((post) => ({
+            '@type': 'BlogPosting',
+            '@id': `https://www.loveleadal.com/blog/${post.slug}#article`,
+            headline: post.title,
+            url: `https://www.loveleadal.com/blog/${post.slug}`,
+            datePublished: post.datePublishedSchema || post.publishedAt.slice(0, 10),
+            dateModified: post.dateModifiedSchema || (post.modifiedAt || post.publishedAt).slice(0, 10),
+            image: `https://www.loveleadal.com${post.image}`,
+          })),
+        },
+      ],
+    }),
+    [allPosts]
+  );
+
   // Filtered posts when searching
   const filteredPosts = useMemo(() => {
     if (!searchQuery.trim()) return allPosts;
@@ -89,7 +122,7 @@ export default function Blog() {
         description="Explore expert guidance on assisted living, caregiver support, senior nutrition, and memory care from the care team at LoveLead AL LLC in Cottage Grove, MN."
         keywords="assisted living blog Cottage Grove, senior care articles Minnesota, elder care advice Twin Cities, memory care tips, caregiver guide MN, LoveLead AL blog"
         path="/blog"
-        schema={BLOG_SCHEMA}
+        schema={blogSchema}
       />
 
       {/* ===== HERO SECTION ===== */}

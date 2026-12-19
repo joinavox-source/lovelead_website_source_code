@@ -6,6 +6,118 @@
 
 export const BLOG_POSTS = [
   {
+    slug: 'memory-care-cottage-grove-mn-family-guide',
+    title: 'How to Choose Memory Care in Cottage Grove, MN: A Family Guide',
+    seoTitle: 'Memory Care in Cottage Grove, MN: A Family Guide',
+    metaDescription:
+      'What good memory care looks like, how Minnesota licenses memory care homes, and what to ask on a tour in Cottage Grove, MN.',
+    excerpt:
+      'What good memory care looks like, how Minnesota licenses memory care homes, and what to ask on a tour in Cottage Grove, MN.',
+    category: 'Memory Care Guide',
+    isPopular: false,
+    publishedAt: '2026-12-19T09:00:00Z',
+    modifiedAt: '2026-12-19T09:00:00Z',
+    datePublishedSchema: '2026-12-19',
+    dateModifiedSchema: '2026-12-19',
+    readTime: '4 min read',
+    image: '/photos/lovelead_upper_living.jpeg',
+    imageAlt:
+      'Bright, sunlit upper-level living area and open kitchen at LoveLead Assisted Living memory care home in Cottage Grove, MN',
+    imageAfterIntro: true,
+    tags: [
+      'memory care Cottage Grove MN',
+      'memory care Woodbury MN',
+      'memory care Washington County MN',
+      'memory care assisted living Minnesota',
+    ],
+    author: {
+      name: 'LoveLead Assisted Living',
+      role: 'Residential Senior Care Administration',
+      avatar: '/photos/lovelead_sofa_area.jpeg',
+    },
+    introParagraphs: [
+      "Choosing memory care for someone you love rarely happens on a calm schedule. More often it follows a worrying moment, like a missed medication, a wrong turn on a familiar road, or a stove left on. If you're searching for memory care in Cottage Grove, MN, or nearby in Woodbury and Washington County, a clear checklist makes the decision easier.",
+    ],
+    contentSections: [
+      {
+        heading: 'What Good Memory Care Looks Like',
+        paragraphs: [
+          'Memory loss changes how a person thinks, communicates, and manages daily tasks, and those changes continue over time. Strong memory care is person-centered. It starts with who the resident is, including their routines, history, and preferences.',
+        ],
+        subsections: [
+          {
+            heading: 'Steady Daily Support',
+            paragraphs: [
+              'Look for patient help with personal care, meals, and medications, with staff available around the clock.',
+            ],
+          },
+          {
+            heading: 'Comfort, Safety, and Purpose',
+            paragraphs: [
+              'A calm, familiar setting matters, along with thoughtful safety measures. So do activities that help residents feel capable, such as music, conversation, or a walk outdoors.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How Minnesota Licenses Memory Care Homes',
+        paragraphs: [
+          'Minnesota licenses assisted living under two categories: a standard assisted living license, and a separate license for homes providing specialized memory care, including secured units. When you compare memory care assisted living in Minnesota, ask which license a home holds.',
+          "Every licensed home must also provide a Uniform Disclosure of Assisted Living Services and Amenities (UDALSA), which spells out what it offers. Read it before you visit, and check a home's license and inspection history in the Minnesota Department of Health directory. If your loved one's needs are still modest, ask how a home adjusts care as they grow.",
+        ],
+      },
+      {
+        heading: 'What to Ask on a Tour',
+        bulletList: [
+          'Which license do you hold, and can I read your UDALSA?',
+          'What specialized training does your team have?',
+          'Who writes the care plan, and how often is it reviewed?',
+          'What happens when a resident becomes anxious, restless, or wanders?',
+          'How will you keep our family updated?',
+        ],
+        postParagraphs: [
+          'Watch how staff talk with residents, too. Respect and patience are easy to spot.',
+        ],
+      },
+      {
+        heading: 'About LoveLead Assisted Living',
+        paragraphs: [
+          "LoveLead Assisted Living is a licensed assisted living facility in Cottage Grove, Minnesota, that provides memory care. We offer 24/7 care, personalized wellness plans, and medication management in a warm, home-like setting, with a focus on each resident's dignity, comfort, safety, and independence.",
+          'Learn more about our [services](https://www.loveleadal.com/services), the [benefits of personalized senior care](https://www.loveleadal.com/benefits), and [why families choose LoveLead](https://www.loveleadal.com/why-choose-us).',
+        ],
+      },
+      {
+        heading: 'Come See for Yourself',
+        paragraphs: [
+          'Photos and phone calls can only tell you so much. [Contact our team](https://www.loveleadal.com/contact) to arrange a visit and bring your questions. Families from Woodbury and across Washington County are welcome.',
+        ],
+      },
+      {
+        heading: 'FAQs',
+        faqs: [
+          {
+            question: 'How is memory care different from assisted living?',
+            answer: [
+              'Assisted living supports daily activities such as bathing, dressing, and medications. Memory care adds support designed for people with significant memory loss. In Minnesota, specialized memory care falls under its own license, so confirm which one a home holds.',
+            ],
+          },
+          {
+            question: "What signs suggest it's time to look at memory care?",
+            answer: [
+              "Frequent wandering, missed medications, unsafe cooking, and caregiver burnout are common signals. Your loved one's doctor can help you assess their needs.",
+            ],
+          },
+          {
+            question: 'Is it too early to start touring homes?',
+            answer: [
+              'Not at all. Touring before a crisis lets you compare options without pressure and ask how each home adapts care over time.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'how-to-find-the-best-assisted-living-facility-in-cottage-grove-mn',
     title: 'How To Find The Best Assisted Living Facility In Cottage Grove, MN.',
     excerpt:
@@ -564,5 +676,6 @@ export function getRelatedPosts(currentSlug, limit = 3) {
 
 export const BLOG_CATEGORIES = [
   'All Articles',
+  'Memory Care Guide',
   'Assisted Living Guide',
 ];

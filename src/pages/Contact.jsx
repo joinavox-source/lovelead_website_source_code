@@ -219,11 +219,13 @@ const CONTACT_SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'LocalBusiness',
-      name: 'LoveLead AL LLC',
-      url: 'https://www.loveleadal.com',
+      '@type': ['NursingHome', 'LocalBusiness'],
+      '@id': 'https://www.loveleadal.com/#business',
+      name: 'LoveLead Assisted Living',
+      legalName: 'LoveLead Assisted Living LLC',
+      url: 'https://www.loveleadal.com/',
       image: 'https://www.loveleadal.com/photos/lovelead_frontyard2.jpeg',
-      telephone: '+16122603900',
+      telephone: '+1-612-260-3900',
       email: 'info@loveleadal.com',
       address: {
         '@type': 'PostalAddress',
